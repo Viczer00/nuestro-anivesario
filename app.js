@@ -2,7 +2,7 @@
 // 1. CONFIGURACIÓN DE FECHA DE ANIVERSARIO
 // ==========================================
 // Formato: "YYYY-MM-DDTHH:MM:SS" (Ajusta el día y hora exactos de octubre 2025)
-const START_DATE = new Date("2025-12-05T18:17:54").getTime();
+const START_DATE = new Date("2025-12-05T00:00:00").getTime();
 
 function updateCounter() {
   const now = new Date().getTime();
@@ -227,3 +227,26 @@ document.body.addEventListener("click", function initAudioOnFirstTap() {
   }
   document.body.removeEventListener("click", initAudioOnFirstTap);
 }, { once: true });
+// ==========================================
+// 6. HUSKYS FLOTANTES DE FONDO
+// ==========================================
+function initFloatingHuskies() {
+  const container = document.getElementById("husky-bg");
+  if (!container) return;
+
+  const icons = ["🐺", "🐾", "🐺", "🤍"];
+  const count = 14;
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("span");
+    el.className = "husky-float";
+    el.innerText = icons[i % icons.length];
+    el.style.left = Math.random() * 95 + "vw";
+    el.style.fontSize = (22 + Math.random() * 18) + "px";
+    el.style.animationDuration = (14 + Math.random() * 14) + "s";
+    el.style.animationDelay = (-Math.random() * 20) + "s";
+    container.appendChild(el);
+  }
+}
+
+initFloatingHuskies();
