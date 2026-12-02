@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro Primer Año ❤️</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#121212">
+  
+  <!-- Fuentes de Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS (Para el mapa) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HERO & CONTADOR -->
+  <header class="hero">
+    <div class="badge">Feliz 1er Aniversario</div>
+    <h1>Víctor & Natalia</h1>
+    <p class="subtitle">365 días construyendo nuestra historia, y apenas comenzamos.</p>
+    
+    <div class="counter-grid" id="counter">
+      <div class="time-box"><span id="days">0</span><small>Días</small></div>
+      <div class="time-box"><span id="hours">0</span><small>Horas</small></div>
+      <div class="time-box"><span id="minutes">0</span><small>Min</small></div>
+      <div class="time-box"><span id="seconds">0</span><small>Seg</small></div>
+    </div>
+  </header>
+
+  <!-- SECCIÓN MAPA DE RECUERDOS -->
+  <section class="container">
+    <h2>📍 Nuestros Lugares</h2>
+    <p class="section-desc">Toca cada pin en el mapa para revivir el momento.</p>
+    <div id="map"></div>
+  </section>
+
+  <!-- MODAL PARA VER LA FOTO DEL PIN -->
+  <div id="memory-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <img id="modal-img" src="" alt="Recuerdo">
+      <span id="modal-date" class="modal-date"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+    </div>
+  </div>
+
+  <!-- RAZONES / FRASES ALEATORIAS -->
+  <section class="container card-section">
+    <h2>✨ Un recordatorio para ti</h2>
+    <div class="quote-box">
+      <p id="random-reason">"Presiona el botón para descubrir una de las mil razones por las que me encantas."</p>
+    </div>
+    <button class="btn-primary" onclick="newReason()">Nueva razón ❤️</button>
+  </section>
+
+  <!-- CUPONERA INTERACTIVA -->
+  <section class="container">
+    <h2>🎟️ Tu Cuponera de Aniversario</h2>
+    <p class="section-desc">Válidos en cualquier momento. Toca un cupón para canjearlo.</p>
+    <div class="coupons-grid" id="coupons-container">
+      <!-- Se generan desde JS -->
+    </div>
+  </section>
+
+  <footer>
+    <p>Hecho con mucho código y amor para ti. ❤️</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <!-- REPRODUCTOR DE MÚSICA FLOTANTE -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="music-btn" class="music-btn" onclick="toggleMusic()" title="Música de fondo">
+    <span id="music-icon">🔇</span>
+  </button>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
