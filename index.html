@@ -5,17 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nuestro Primer Año ❤️</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#121212">
-  
+  <meta name="theme-color" content="#0f1014">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+
   <!-- Fuentes de Google -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Leaflet CSS (Para el mapa) -->
+
+  <!-- Leaflet CSS (Mapa) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+
+  <!-- 1. PANTALLA DE BLOQUEO CON CONTRASEÑA -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h2>Solo para nosotros</h2>
+      <p>Ingresa nuestra clave secreta para entrar (ej. DDMM o el nombre de nuestra perrita)</p>
+      <input type="text" id="lock-input" placeholder="Escribe la clave..." autocomplete="off" />
+      <button class="btn-primary" onclick="checkPassword()">Desbloquear ❤️</button>
+      <span id="lock-error" class="lock-error"></span>
+    </div>
+  </div>
+
   <!-- FONDO ANIMADO DE HUSKYS -->
   <div id="husky-bg" class="husky-bg" aria-hidden="true"></div>
 
@@ -24,7 +38,7 @@
     <div class="badge">Feliz 1er Aniversario</div>
     <h1>Víctor & Natalia</h1>
     <p class="subtitle">365 días construyendo nuestra historia, y apenas comenzamos.</p>
-    
+
     <div class="counter-grid" id="counter">
       <div class="time-box"><span id="days">0</span><small>Días</small></div>
       <div class="time-box"><span id="hours">0</span><small>Horas</small></div>
@@ -41,7 +55,7 @@
   </section>
 
   <!-- MODAL PARA VER LA FOTO DEL PIN -->
-  <div id="memory-modal" class="modal hidden">
+  <div id="memory-modal" class="modal hidden" onclick="if(event.target===this) closeModal()">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal()">&times;</span>
       <img id="modal-img" src="" alt="Recuerdo">
@@ -60,30 +74,67 @@
     <button class="btn-primary" onclick="newReason()">Nueva razón ❤️</button>
   </section>
 
-  <!-- CUPONERA INTERACTIVA -->
+  <!-- 4. CARTA DE ANIVERSARIO INTERACTIVA -->
+  <section class="container">
+    <h2>💌 Una carta para ti</h2>
+    <p class="section-desc">Toca el sobre para leer lo que escribí para nuestro primer año.</p>
+
+    <div id="envelope-box" class="envelope-box" onclick="openLetter()">
+      <div class="envelope-icon">✉️</div>
+      <h3>Toca para abrir tu carta</h3>
+      <span>Escrita con todo mi corazón</span>
+    </div>
+
+    <div id="letter-paper" class="letter-paper hidden">
+      <div class="letter-header">Para Natalia, en nuestro 1er aniversario</div>
+      <p id="typewriter-text" class="typewriter-text"></p>
+      <div class="letter-sign">— Con todo mi amor, Víctor ❤️</div>
+    </div>
+  </section>
+
+  <!-- 6. CUPONERA INTERACTIVA -->
   <section class="container">
     <h2>🎟️ Tu Cuponera de Aniversario</h2>
     <p class="section-desc">Válidos en cualquier momento. Toca un cupón para canjearlo.</p>
-    <div class="coupons-grid" id="coupons-container">
-      <!-- Se generan desde JS -->
-    </div>
+    <div class="coupons-grid" id="coupons-container"></div>
   </section>
+
+  <!-- MODAL PERSONALIZADO PARA CANJEAR CUPONES -->
+  <div id="coupon-modal" class="modal hidden" onclick="if(event.target===this) closeCouponModal()">
+    <div class="modal-content coupon-modal-box">
+      <div class="coupon-modal-emoji">🎟️</div>
+      <h3 id="cm-title">Canjear cupón</h3>
+      <p id="cm-desc"></p>
+      <div class="cm-actions">
+        <button class="btn-secondary" onclick="closeCouponModal()">Cancelar</button>
+        <button id="cm-confirm-btn" class="btn-primary">¡Canjear ahora! ❤️</button>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <p>Hecho con mucho código y amor para ti. ❤️</p>
   </footer>
 
-  <!-- Leaflet JS -->
-  <!-- REPRODUCTOR DE MÚSICA FLOTANTE -->
+  <!-- 2. REPRODUCTOR ESTILO VINILO FLOTANTE -->
   <audio id="bg-music" loop preload="auto">
     <source src="cancion.mp3" type="audio/mpeg">
   </audio>
 
-  <button id="music-btn" class="music-btn" onclick="toggleMusic()" title="Música de fondo">
-    <span id="music-icon">🔇</span>
-  </button>
+  <div id="vinyl-player" class="vinyl-player" onclick="toggleMusic()">
+    <div id="vinyl-disc" class="vinyl-disc">
+      <div class="vinyl-center">❤️</div>
+    </div>
+    <div class="vinyl-info">
+      <span id="song-title" class="song-title">Nuestra Canción</span>
+      <span id="song-status" class="song-status">Toca para reproducir</span>
+    </div>
+    <div id="vinyl-control" class="vinyl-control">▶</div>
+  </div>
+
+  <!-- Librerías JS (Leaflet + Confetti) -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
-

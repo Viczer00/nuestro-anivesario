@@ -154,15 +154,105 @@ function newReason() {
   document.getElementById("random-reason").innerText = `"${reasons[randomIndex]}"`;
 }
 
+
 // ==========================================
-// 4. CUPONERA INTERACTIVA (Guarda estado en el cel)
+// 4. PANTALLA DE BLOQUEO CON CONTRASEÑA
+// ==========================================
+// Puedes poner varias claves válidas en minúsculas (ej. fecha, nombre de mascota, apodo)
+const VALID_PASSWORDS = ["loba", "1606", "diciembre"];
+
+function checkPassword() {
+  const input = document.getElementById("lock-input").value.trim().toLowerCase();
+  const errorEl = document.getElementById("lock-error");
+
+  if (VALID_PASSWORDS.includes(input)) {
+    document.getElementById("lock-screen").classList.add("unlocked");
+    errorEl.innerText = "";
+    // Arranca la música automáticamente al desbloquear
+    if (!isPlaying) toggleMusic();
+  } else {
+    errorEl.innerText = "Clave incorrecta, inténtalo de nuevo ❤️";
+  }
+}
+
+document.getElementById("lock-input").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") checkPassword();
+});
+
+// ==========================================
+// 5. REPRODUCTOR VINILO (MÚSICA DE FONDO)
+// ==========================================
+const SONG_NAME = "Nerves"; // <-- Pon aquí el nombre real de la canción
+document.getElementById("song-title").innerText = SONG_NAME;
+
+const bgMusic = document.getElementById("bg-music");
+const vinylPlayer = document.getElementById("vinyl-player");
+const songStatus = document.getElementById("song-status");
+const vinylControl = document.getElementById("vinyl-control");
+let isPlaying = false;
+
+bgMusic.volume = 0.45;
+
+function toggleMusic() {
+  if (isPlaying) {
+    bgMusic.pause();
+    vinylPlayer.classList.remove("playing");
+    songStatus.innerText = "Pausada";
+    vinylControl.innerText = "▶";
+    isPlaying = false;
+  } else {
+    bgMusic.play().then(() => {
+      vinylPlayer.classList.add("playing");
+      songStatus.innerText = "Sonando ahora";
+      vinylControl.innerText = "⏸";
+      isPlaying = true;
+    }).catch(() => {});
+  }
+}
+
+// ==========================================
+// 6. CARTA CON EFECTO MÁQUINA DE ESCRIBIR
+// ==========================================
+const LETTER_CONTENT = `Hoy cumplimos nuestro primer año juntos y todavía me sorprende lo rápido que pasa el tiempo cuando estoy contigo.
+
+Gracias por cada risa, por acompañarme en mis días pesados, por entrenar juntos y por hacer que cada lugar que visitamos se vuelva un recuerdo inolvidable.
+
+Este primer año es apenas el comienzo de todo lo que quiero construir a tu lado. Te amo muchísimo.`;
+
+let letterOpened = false;
+
+function openLetter() {
+  if (letterOpened) return;
+  letterOpened = true;
+
+  document.getElementById("envelope-box").style.display = "none";
+  const paper = document.getElementById("letter-paper");
+  paper.classList.remove("hidden");
+
+  const target = document.getElementById("typewriter-text");
+  let index = 0;
+
+  function typeChar() {
+    if (index < LETTER_CONTENT.length) {
+      target.textContent += LETTER_CONTENT.charAt(index);
+      index++;
+      setTimeout(typeChar, 28); // Velocidad de escritura (ms)
+    }
+  }
+  typeChar();
+}
+
+// ==========================================
+// 7. CUPONERA + MODAL + LLUVIA DE CORAZONES
 // ==========================================
 const couponsData = [
   { id: "c1", title: "Cena en tu lugar favorito", desc: "Tú eliges qué pedimos o a dónde vamos, yo invito." },
-  { id: "c2", title: "Ida al cine con muchas gusgueras", desc: "Tú escoges la pelicula y el combo, yo pago;)." },
-  { id: "c3", title: "Vale por un pedido de Shein", desc: "Ideal para eso que llevas atorado en tu carrito hace meses (Tope $500)." },
+  { id: "c2", title: "Tarde de cine con gusgueras", desc: "Tú eliges la pelicula y yo pago el combo;)" },
+  { id: "c3", title: "Vale por un cupón de Shein", desc: "Ideal para eso que llevas atorado en tu carrito hace meses. Tope $500:D" },
   { id: "c4", title: "Escapada de fin de semana", desc: "Válido para planear nuestro próximo viaje juntos." }
 ];
+
+let pendingCouponId = null;
 
 function renderCoupons() {
   const container = document.getElementById("coupons-container");
@@ -179,65 +269,81 @@ function renderCoupons() {
       </div>
       <span class="coupon-status">${isRedeemed ? "Canjeado ✓" : "Canjear"}</span>
     `;
-    div.onclick = () => toggleCoupon(c.id, c.title);
+    div.onclick = () => openCouponModal(c, isRedeemed);
     container.appendChild(div);
   });
 }
 
-function toggleCoupon(id, title) {
-  const isRedeemed = localStorage.getItem(id) === "true";
+function openCouponModal(coupon, isRedeemed) {
+  pendingCouponId = coupon.id;
+  const modal = document.getElementById("coupon-modal");
+  const titleEl = document.getElementById("cm-title");
+  const descEl = document.getElementById("cm-desc");
+  const confirmBtn = document.getElementById("cm-confirm-btn");
+
   if (!isRedeemed) {
-    if (confirm(`¿Quieres canjear el cupón "${title}"? Tómale captura y mándamela ❤️`)) {
-      localStorage.setItem(id, "true");
+    titleEl.innerText = `¿Canjear "${coupon.title}"?`;
+    descEl.innerText = "Al confirmar quedará marcado como usado. ¡Tómale captura y mándamela!";
+    confirmBtn.innerText = "¡Canjear ahora! ❤️";
+    confirmBtn.onclick = () => {
+      localStorage.setItem(pendingCouponId, "true");
+      closeCouponModal();
       renderCoupons();
-    }
+      launchHeartsConfetti();
+    };
+  } else {
+    titleEl.innerText = `Restaurar "${coupon.title}"`;
+    descEl.innerText = "Este cupón ya fue canjeado. ¿Quieres volver a dejarlo disponible?";
+    confirmBtn.innerText = "Restaurar cupón";
+    confirmBtn.onclick = () => {
+      localStorage.removeItem(pendingCouponId);
+      closeCouponModal();
+      renderCoupons();
+    };
   }
+
+  modal.classList.remove("hidden");
+}
+
+function closeCouponModal() {
+  document.getElementById("coupon-modal").classList.add("hidden");
+}
+{
+function launchHeartsConfetti() {
+  if (typeof confetti !== "function") return;
+
+  const shapes = ["circle"];
+  if (typeof confetti.shapeFromText === "function") {
+    shapes.push(
+      confetti.shapeFromText({ text: "❤️", scalar: 2 }),
+      confetti.shapeFromText({ text: "🐾", scalar: 2 }),
+      confetti.shapeFromText({ text: "🐺", scalar: 2 })
+    );
+  }
+
+  confetti({
+    particleCount: 55,
+    spread: 80,
+    origin: { y: 0.65 },
+    colors: ["#e63946", "#ff758f", "#ffb3c1", "#ffffff"],
+    shapes: shapes,
+    scalar: 1.3
+  });
+}
+
 }
 
 renderCoupons();
-// ==========================================
-// 5. MÚSICA DE FONDO
-// ==========================================
-const bgMusic = document.getElementById("bg-music");
-const musicBtn = document.getElementById("music-btn");
-const musicIcon = document.getElementById("music-icon");
-let isPlaying = false;
 
-bgMusic.volume = 0.4; // Volumen moderado (40%) para no asustar al abrir
-
-function toggleMusic() {
-  if (isPlaying) {
-    bgMusic.pause();
-    musicIcon.innerText = "🔇";
-    musicBtn.classList.remove("playing");
-    isPlaying = false;
-  } else {
-    bgMusic.play().then(() => {
-      musicIcon.innerText = "🎵";
-      musicBtn.classList.add("playing");
-      isPlaying = true;
-    }).catch(() => {});
-  }
-}
-
-// Inicia la música automáticamente en el primer toque de pantalla
-document.body.addEventListener("click", function initAudioOnFirstTap() {
-  if (!isPlaying) {
-    toggleMusic();
-  }
-  document.body.removeEventListener("click", initAudioOnFirstTap);
-}, { once: true });
 // ==========================================
-// 6. HUSKYS FLOTANTES DE FONDO
+// 8. HUSKYS FLOTANTES DE FONDO
 // ==========================================
 function initFloatingHuskies() {
   const container = document.getElementById("husky-bg");
   if (!container) return;
 
   const icons = ["🐺", "🐾", "🐺", "🤍"];
-  const count = 14;
-
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < 14; i++) {
     const el = document.createElement("span");
     el.className = "husky-float";
     el.innerText = icons[i % icons.length];
