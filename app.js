@@ -104,7 +104,7 @@ const memories = [
     lat: 21.1798,
     lng: -101.6873,
     title: "Viaje a León",
-    date: "Diciembre 2025 • Zamora",
+    date: "Noviembre 2026 • Zamora",
     img: "img/leon.jpg",
     text: "Cómo disfrute cumplir uno de mis sueños de adolescente contigo, que este sea el primero de muchos conciertos juntos..."
   },
@@ -246,10 +246,10 @@ function openLetter() {
 // 7. CUPONERA + MODAL + LLUVIA DE CORAZONES
 // ==========================================
 const couponsData = [
-  { id: "c1", title: "Cena en tu lugar favorito", desc: "Tú eliges qué pedimos o a dónde vamos, yo invito." },
-  { id: "c2", title: "Tarde de cine con gusgueras", desc: "Tú eliges la pelicula y yo pago el combo;)" },
+  { id: "c1", title: "Cena en un lugar bonito", desc: "Tú ponte bonita, yo invito 😘" },
+  { id: "c2", title: "Tarde de cine con gusgueras", desc: "Tú eliges la pelicula y yo pago el combo ❤️" },
   { id: "c3", title: "Vale por un cupón de Shein", desc: "Ideal para eso que llevas atorado en tu carrito hace meses. Tope $500:D" },
-  { id: "c4", title: "Escapada de fin de semana", desc: "Válido para planear nuestro próximo viaje juntos." }
+  { id: "c4", title: "Escapada de fin de semana", desc: "Válido para planear nuestro próximo viaje juntitos." }
 ];
 
 let pendingCouponId = null;
